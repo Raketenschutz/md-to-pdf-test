@@ -9,15 +9,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Create PDF
-        uses: docker://marpteam/marp-cli:latest
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          args: slides.md --pdf
+          node-version: 22
+
+      - name: Install Marp
+        run: npm install -g @marp-team/marp-cli
+
+      - name: Generate PDF
+        run: marp slides.md --pdf --output slides.pdf
 
       - name: Upload PDF
         uses: actions/upload-artifact@v4
         with:
-          name: pdf
+          name: slides-pdf
           path: slides.pdf
